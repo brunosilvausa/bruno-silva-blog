@@ -31,7 +31,7 @@ export default async function SeriesPage({ params }) {
     '@context': 'https://schema.org',
     '@graph': [
       ...seriesGraph(series),
-      breadcrumb([{ name: 'Blog', path: '/' }, { name: 'Séries', path: '/series' }, { name: series.title, path: `/series/${series.slug}` }]),
+      breadcrumb([{ name: 'Blog', path: '/blog' }, { name: 'Séries', path: '/series' }, { name: series.title, path: `/series/${series.slug}` }]),
     ],
   };
   return (

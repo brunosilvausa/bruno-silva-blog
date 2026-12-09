@@ -38,7 +38,7 @@ export default async function PostList({ page, pillar, header, current, base = '
       <ListHero header={header} />
       <section className="bs-section blog-posts" id="posts" aria-label="Posts">
         <div className="bs-container">
-          <PillarTabs current={pillar ? `/pilar/${pillar.slug}` : '/'} counts={counts} />
+          <PillarTabs current={pillar ? `/pilar/${pillar.slug}` : '/blog'} counts={counts} />
           {posts.length ? (
             <BlogGrid posts={posts} featureFirst={page === 1} headingLevel={2} spotlight />
           ) : (

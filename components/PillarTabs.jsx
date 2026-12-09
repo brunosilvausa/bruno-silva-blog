@@ -9,7 +9,7 @@ import { PILLARS } from '@/lib/pillars';
  */
 export default function PillarTabs({ current = '/', label = 'Filtrar por pilar', counts = {} }) {
   const row = useRef(null);
-  const items = [{ href: '/', label: 'Todos', n: counts.all }, ...PILLARS.map((p) => ({ href: `/pilar/${p.slug}`, label: p.label, n: counts[p.value] }))];
+  const items = [{ href: '/blog', label: 'Todos', n: counts.all }, ...PILLARS.map((p) => ({ href: `/pilar/${p.slug}`, label: p.label, n: counts[p.value] }))];
 
   useEffect(() => {
     const ul = row.current;

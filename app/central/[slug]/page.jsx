@@ -58,7 +58,7 @@ function jsonLd(m) {
         mainEntityOfPage: url,
         image: absolute(`/og/central/${m.slug}`),
       },
-      breadcrumb([{ name: 'Blog', path: '/' }, { name: 'Central', path: '/central' }, { name: m.title, path: `/central/${m.slug}` }]),
+      breadcrumb([{ name: 'Blog', path: '/blog' }, { name: 'Central', path: '/central' }, { name: m.title, path: `/central/${m.slug}` }]),
     ],
   });
 }

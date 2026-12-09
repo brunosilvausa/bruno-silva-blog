@@ -23,8 +23,8 @@ export const site = {
 
   nav: {
     ariaLabel: 'Principal',
-    logoAlt: 'Bruno Silva USA — início do blog',
-    links: PILLARS.map((p) => ({ label: p.label, href: `/pilar/${p.slug}` })),
+    logoAlt: 'Bruno Silva USA — início',
+    links: [{ label: 'Blog', href: '/blog' }, ...PILLARS.map((p) => ({ label: p.label, href: `/pilar/${p.slug}` }))],
     cta: { label: 'Quero receber', href: '/newsletter' },
   },
 

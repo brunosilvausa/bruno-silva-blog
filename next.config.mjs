@@ -7,10 +7,16 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()' },
 ];
 
+// The post list moved from / to /blog: old page links keep working.
+export const redirectRules = [{ source: '/pagina/:n', destination: '/blog/pagina/:n', permanent: true }];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return redirectRules;
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

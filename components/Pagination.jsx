@@ -1,6 +1,6 @@
-const hrefFor = (base, page) => (page <= 1 ? base || '/' : `${base}/pagina/${page}`);
+const hrefFor = (base, page) => (page <= 1 ? base || '/blog' : `${base}/pagina/${page}`);
 
-/** Previous / next links between list pages. `base` is '' for the home list or '/pilar/x' for a pillar. */
+/** Previous / next links between list pages. `base` is '' (or '/blog') for the post list or '/pilar/x' for a pillar. */
 export default function Pagination({ page, totalPages, base = '' }) {
   if (totalPages <= 1) return null;
   return (
