@@ -21,8 +21,8 @@ export const metadata = {
 /** The home page: who Bruno is (video hero), then every way in — offers, free materials, posts, story, newsletter. */
 export default async function Home() {
   const l = site.landing;
-  const [{ posts, materials }, counts] = await Promise.all([
-    getHomePicks().catch(() => ({ posts: [], materials: [] })),
+  const [{ posts, materials, latest }, counts] = await Promise.all([
+    getHomePicks().catch(() => ({ posts: [], materials: [], latest: null })),
     getContentCounts().catch(() => ({ materials: 0 })),
   ]);
   return (
@@ -33,7 +33,7 @@ export default async function Home() {
       <Free data={l.free} materials={materials} />
       <StartHere data={l.start} posts={posts} />
       <Story data={l.story} />
-      <NewsletterSignup data={site.newsletter} latestHref={posts[0] ? `/posts/${posts[0].slug}` : null} formId="email-home" />
+      <NewsletterSignup data={site.newsletter} latestHref={latest ? `/posts/${latest}` : null} formId="email-home" />
       <Band data={l.band} cta={l.cta} />
     </Shell>
   );

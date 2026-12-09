@@ -42,8 +42,9 @@ const post = (id, publishedAt, extra = {}) => ({ _id: id, _type: 'post', title: 
 const material = (id, publishedAt, extra = {}) => ({ _id: id, _type: 'material', title: id, slug: { current: id }, kind: 'prompt', publishedAt, ...extra });
 
 test('home picks without Sanity: the newest sample posts and materials, three each at most', async () => {
-  const { posts, materials } = await getHomePicks();
+  const { posts, materials, latest } = await getHomePicks();
   assert.equal(posts.length, 3);
+  assert.equal(latest, posts[0].slug);
   assert.ok(materials.length > 0 && materials.length <= 3);
   const dates = posts.map((p) => p.publishedAt);
   assert.deepEqual(dates, [...dates].sort().reverse());
@@ -60,6 +61,7 @@ test('home picks: chosen posts first, then the newest, no repeats, no scheduled 
   ];
   const { posts, materials } = await withDataset(dataset, () => getHomePicks());
   assert.deepEqual(posts.map((p) => p.slug), ['old-pick', 'new1', 'new2']);
+  assert.equal((await withDataset(dataset, () => getHomePicks())).latest, 'new1');
   assert.deepEqual(materials.map((m) => m.slug), ['m1']);
 });
 
@@ -82,4 +84,9 @@ test('landing offers: Central only when there are materials, always last', () =>
 test('landing main call to action', () => {
   assert.deepEqual(site.landing.cta, { label: 'Conheça meu trabalho', href: '/#ofertas' });
   assert.equal(site.landing.scenes.length, 3);
+});
+
+test('offers title has no fixed count (the Central can be hidden)', () => {
+  const { before, em, after } = site.landing.offers.title;
+  assert.doesNotMatch(`${before}${em}${after}`, /\d/);
 });

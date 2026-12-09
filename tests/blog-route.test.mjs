@@ -33,5 +33,7 @@ test('Blog JSON-LD points at /blog, WebSite stays at /', () => {
   const blog = graph.find((g) => g['@type'] === 'Blog');
   const siteNode = graph.find((g) => g['@type'] === 'WebSite');
   assert.match(blog.url, /\/blog$/);
+  // Posts point at the Blog by this stable @id (app/posts/[slug]/page.jsx): it must not move with the URL.
+  assert.match(blog['@id'], /\/#blog$/);
   assert.match(siteNode.url, /\/$/);
 });

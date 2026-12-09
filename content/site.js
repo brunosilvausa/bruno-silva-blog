@@ -69,7 +69,7 @@ export const site = {
     ],
     offers: {
       kicker: 'Como eu posso te ajudar',
-      title: { before: '4 formas de ', em: 'começar', after: '' },
+      title: { before: 'Por onde ', em: 'começar', after: '' },
       text: 'Escolha o caminho que combina com o seu momento.',
       items: [
         { key: 'curso', title: 'Curso', text: 'Para quem quer aprender no seu ritmo, com passo a passo do começo ao fim.', href: URL_CURSO, cta: 'Ver o curso' },

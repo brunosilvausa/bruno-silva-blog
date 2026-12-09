@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Title from './Title';
 import { follow, scrollProgress, sceneOpacity, videoTime } from '@/lib/scrub';
 import { PILLARS } from '@/lib/pillars';
@@ -42,14 +42,24 @@ function Scene({ scene, index, cta, secondary }) {
 
 /**
  * The home page hero: a sticky stage over a tall track; scrolling plays the video forward and back,
- * fades three text scenes in turn and draws circuit traces. Reduced motion: the poster and the scenes, stacked.
+ * fades three text scenes in turn and draws circuit traces. Reduced motion (also when switched on with the page
+ * open): the poster and the scenes, stacked.
  */
 export default function ScrollVideoHero({ scenes, cta, secondary }) {
   const track = useRef(null);
+  const [reduce, setReduce] = useState(null);
+
+  useEffect(() => {
+    const mq = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduce(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     const root = track.current;
-    if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!root || reduce !== false) return undefined;
     root.classList.add('land-hero--scrub');
     const video = root.querySelector('video');
     const media = root.querySelector('.land-hero__media');
@@ -102,8 +112,13 @@ export default function ScrollVideoHero({ scenes, cta, secondary }) {
       cancelAnimationFrame(frame);
       io.disconnect();
       root.classList.remove('land-hero--scrub');
+      video.removeEventListener('loadeddata', prime);
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      [...sceneEls, media, ...paths, ...nodes].forEach((el) => el.removeAttribute('style'));
     };
-  }, []);
+  }, [reduce]);
 
   return (
     <section className="land-hero" ref={track} aria-labelledby="titulo">
