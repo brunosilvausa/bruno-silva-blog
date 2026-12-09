@@ -202,8 +202,7 @@ main#conteudo:focus { outline: none; }
 .land-hero { position: relative; background: var(--void); }
 .land-hero__stage { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; align-items: center; }
 .land-hero__media { position: absolute; inset: 0; will-change: transform; }
-.land-hero__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; filter: grayscale(1) contrast(1.12) brightness(.62); }
-.land-hero__media::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #0b1a26; mix-blend-mode: color; opacity: .55; }
+.land-hero__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .land-hero__media::after { content: ""; position: absolute; inset: 0; z-index: 1;
   background:
     linear-gradient(90deg, var(--void) 0%, rgba(2, 7, 11, .92) 22%, rgba(2, 7, 11, .35) 52%, rgba(2, 7, 11, 0) 70%),
@@ -245,7 +244,7 @@ main#conteudo:focus { outline: none; }
 @keyframes land-drop { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 @media (min-width: 1168px) { .land-hero--scrub .land-scene { left: calc((100% - 1120px) / 2 + var(--space-6)); } }
 @media (max-width: 640px) {
-  .land-hero__media video { object-position: 78% 30%; }
+  .land-hero__media video { object-position: 60% 40%; }
   .land-hero__media::after { background: linear-gradient(0deg, var(--void) 0%, rgba(2, 7, 11, .9) 42%, rgba(2, 7, 11, 0) 72%), linear-gradient(180deg, rgba(2, 7, 11, .7), rgba(2, 7, 11, 0) 20%); }
   .land-hero--scrub .land-scene { top: auto; bottom: 9vh; left: var(--space-4); right: var(--space-4); transform: translate3d(0, var(--y, 0px), 0); }
   .land-hero--scrub .land-hero__dots { display: none; }

@@ -56,4 +56,5 @@ Botão principal único (menu, hero e faixa final): **"Conheça meu trabalho"** 
 ## Diferenças na implementação (aprovadas)
 - Textos da landing em `content/site.js` (`site.landing`), padrão do repo para textos fixos, e não num singleton do Sanity.
 - Destaques escolhidos no Studio pelo campo "Destacar na página inicial" (`homePick`) em posts e materiais, com fallback para os mais recentes. "Ler o último post" usa sempre o post mais recente.
+- Vídeo da hero (9/12): close do olho cibernético que se afasta até o corpo inteiro; em cores, sem filtro preto e branco, porque o verde dos circuitos já é o volt da marca.
 - Título das ofertas sem número fixo ("Por onde começar"), porque a Central pode não aparecer.
