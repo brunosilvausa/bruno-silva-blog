@@ -4,8 +4,8 @@ import DemoNote from './DemoNote';
 import NavBar from './NavBar';
 import Footer from './Footer';
 
-/** Every page: the demo note (only while sample posts show), NavBar, main content and Footer. */
-export default async function Shell({ current, children }) {
+/** Every page (`cta` replaces the NavBar button): the demo note (only while sample posts show), NavBar, main content and Footer. */
+export default async function Shell({ current, cta, children }) {
   const counts = await getContentCounts().catch(() => ({ terms: 0, series: 0, materials: 0 }));
   const extra = footerExtra(counts);
   const footer = {
@@ -16,7 +16,7 @@ export default async function Shell({ current, children }) {
     <>
       {usingSanity() ? null : <DemoNote note={site.demoNote} />}
       <a className="blog-skip" href="#conteudo">Pular para o conteúdo</a>
-      <NavBar nav={{ ...site.nav, links: navLinks(counts) }} current={current} />
+      <NavBar nav={{ ...site.nav, links: navLinks(counts), ...(cta ? { cta } : {}) }} current={current} />
       <main id="conteudo" tabIndex={-1}>{children}</main>
       <Footer data={footer} />
     </>
