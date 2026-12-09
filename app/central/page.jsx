@@ -32,7 +32,7 @@ export default async function CentralPage() {
   if (!materials.length) notFound();
   const data = {
     '@context': 'https://schema.org',
-    '@graph': [breadcrumb([{ name: 'Blog', path: '/' }, { name: 'Central', path: '/central' }])],
+    '@graph': [breadcrumb([{ name: 'Blog', path: '/blog' }, { name: 'Central', path: '/central' }])],
   };
   return (
     <Shell current="/central">

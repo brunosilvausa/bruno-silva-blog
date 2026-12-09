@@ -52,7 +52,7 @@ export default async function SeriesIndexPage() {
   if (!list.length) notFound();
   const data = {
     '@context': 'https://schema.org',
-    '@graph': [breadcrumb([{ name: 'Blog', path: '/' }, { name: 'Séries', path: '/series' }])],
+    '@graph': [breadcrumb([{ name: 'Blog', path: '/blog' }, { name: 'Séries', path: '/series' }])],
   };
   return (
     <Shell current="/series">

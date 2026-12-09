@@ -34,6 +34,7 @@ export const material = defineType({
       options: { list: KINDS, layout: 'radio' },
       validation: (rule) => rule.required(),
     }),
+    defineField({ name: 'homePick', title: 'Destacar na página inicial', type: 'boolean', initialValue: false, description: 'Aparece entre os 3 destaques da página inicial. Sem nenhum marcado, entram os mais recentes.' }),
     defineField({
       name: 'summary',
       title: 'Resumo',

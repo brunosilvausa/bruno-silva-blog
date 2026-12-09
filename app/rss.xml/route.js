@@ -32,7 +32,7 @@ export async function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>${escape(site.meta.title)}</title>
-    <link>${escape(absolute('/'))}</link>
+    <link>${escape(absolute('/blog'))}</link>
     <description>${escape(site.meta.description)}</description>
     <language>pt-BR</language>
     <atom:link href="${escape(absolute('/rss.xml'))}" rel="self" type="application/rss+xml"/>

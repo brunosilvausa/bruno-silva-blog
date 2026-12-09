@@ -37,7 +37,7 @@ export default async function TermPage({ params }) {
     '@context': 'https://schema.org',
     '@graph': [
       definedTerm(term),
-      breadcrumb([{ name: 'Blog', path: '/' }, { name: 'Glossário', path: '/glossario' }, { name: term.term, path: `/glossario/${term.slug}` }]),
+      breadcrumb([{ name: 'Blog', path: '/blog' }, { name: 'Glossário', path: '/glossario' }, { name: term.term, path: `/glossario/${term.slug}` }]),
     ],
   };
   return (

@@ -40,7 +40,7 @@ export default async function PillarPage({ params }) {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'CollectionPage', name: pillar.label, description: site.pillarPage.texts[pillar.slug], url: absolute(base), inLanguage: 'pt-BR', isPartOf: { '@id': absolute('/#site') } },
-      breadcrumb([{ name: 'Blog', path: '/' }, { name: pillar.label, path: base }]),
+      breadcrumb([{ name: 'Blog', path: '/blog' }, { name: pillar.label, path: base }]),
     ],
   };
   return (

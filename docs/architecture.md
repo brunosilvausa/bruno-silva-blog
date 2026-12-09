@@ -7,7 +7,8 @@ Verificado no código em 2026-11-17. Site e Studio têm manifestos e lockfiles p
 | `app/` | Rotas App Router, metadados, OG, RSS/sitemap e APIs |
 | `components/` | Composição visual e interações client: formulário, copiar, glossário, leitura |
 | `components/PortableText.jsx`, `public/ds.js` | O componente renderiza os checklists. O script guarda e restaura as marcações no `localStorage` por página e checklist. |
-| `lib/sanity.js` | Consulta HTTP GROQ de conteúdo publicado e normalização; fallback de amostras sem configuração |
+| `lib/sanity.js` | Consulta HTTP GROQ de conteúdo publicado; fallback de amostras sem configuração |
+| `lib/sanity-normalize.js` | Configuração do projeto Sanity e normalização dos documentos (Sanity e amostras no mesmo formato) |
 | `lib/format.js`, `lib/pt-html.js`, `lib/feed.js` | Extração, Portable Text e RSS |
 | `lib/terms.js`, `lib/materials.js` | Regras compartilhadas de termos e materiais |
 | `content/` | Textos fixos, políticas e amostras locais |
@@ -17,6 +18,8 @@ Verificado no código em 2026-11-17. Site e Studio têm manifestos e lockfiles p
 ## Fronteiras
 
 O servidor lê o dataset público do Sanity via API HTTP; não há SDK no site nem banco PostgreSQL. O Studio usa seu próprio conjunto de dependências. `lib/sanity.js` limita consultas a conteúdo publicado com slug e data válida; páginas usam cache com tag `sanity` e revalidação de 60 segundos.
+
+`/` é a página inicial da marca (`app/page.jsx`: `ScrollVideoHero` + seções de `components/Landing.jsx`, textos em `site.landing`, destaques de `getHomePicks()` com o campo `homePick` do Studio). A lista de posts fica em `/blog` e `/blog/pagina/[n]`; `next.config.mjs` redireciona `/pagina/:n` com 308. O vídeo da hero está em `public/video/` (todo quadro-chave, para o scroll ir e voltar sem travar).
 
 Quando um slug muda, o Studio preserva o endereço anterior em `oldSlugs`. Se o slug solicitado não identifica um post ou material atual, a rota de `/posts/[slug]` ou `/central/[slug]` consulta `lib/sanity.js`. Se a consulta encontra o slug antigo em conteúdo publicado, a rota redireciona permanentemente para o endereço atual.
 

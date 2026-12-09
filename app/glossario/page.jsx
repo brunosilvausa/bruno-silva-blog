@@ -21,7 +21,7 @@ export default async function GlossaryPage() {
   if (!terms.length) notFound();
   const data = {
     '@context': 'https://schema.org',
-    '@graph': [definedTermSet(terms), breadcrumb([{ name: 'Blog', path: '/' }, { name: 'Glossário', path: '/glossario' }])],
+    '@graph': [definedTermSet(terms), breadcrumb([{ name: 'Blog', path: '/blog' }, { name: 'Glossário', path: '/glossario' }])],
   };
   return (
     <Shell current="/glossario">

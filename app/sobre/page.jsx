@@ -25,7 +25,7 @@ export default function AboutPage() {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'ProfilePage', url: absolute('/sobre'), inLanguage: 'pt-BR', mainEntity: { ...AUTHOR, description: about.lead, image: absolute(about.image) } },
-      breadcrumb([{ name: 'Blog', path: '/' }, { name: 'Sobre', path: '/sobre' }]),
+      breadcrumb([{ name: 'Blog', path: '/blog' }, { name: 'Sobre', path: '/sobre' }]),
     ],
   };
   return (

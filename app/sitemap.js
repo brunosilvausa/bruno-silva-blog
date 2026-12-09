@@ -9,6 +9,7 @@ export default async function sitemap() {
   const newest = posts[0]?.updatedAt;
   return [
     { url: absolute('/'), lastModified: newest, changeFrequency: 'weekly', priority: 1 },
+    { url: absolute('/blog'), lastModified: newest, changeFrequency: 'weekly', priority: 0.9 },
     { url: absolute('/newsletter'), changeFrequency: 'monthly', priority: 0.6 },
     { url: absolute('/sobre'), changeFrequency: 'monthly', priority: 0.6 },
     { url: absolute('/privacidade'), changeFrequency: 'yearly', priority: 0.2 },

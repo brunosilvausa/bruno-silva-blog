@@ -65,7 +65,7 @@ function jsonLd(post) {
         isPartOf: post.series ? [{ '@id': absolute('/#blog') }, seriesRef(post.series)] : { '@id': absolute('/#blog') },
         image: post.cover ? `${post.cover.url}?w=1200&auto=format` : absolute(`/og/posts/${post.slug}`),
       },
-      breadcrumb([{ name: 'Blog', path: '/' }, { name: pillar.label, path: `/pilar/${pillar.slug}` }, { name: post.title, path: `/posts/${post.slug}` }]),
+      breadcrumb([{ name: 'Blog', path: '/blog' }, { name: pillar.label, path: `/pilar/${pillar.slug}` }, { name: post.title, path: `/posts/${post.slug}` }]),
     ],
   });
 }

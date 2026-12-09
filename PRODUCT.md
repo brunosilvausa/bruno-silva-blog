@@ -4,7 +4,8 @@ O Bruno Silva USA publica conteúdo em português sobre tecnologia, empreendedor
 
 ## Fluxos existentes
 
-- Descobrir posts pela home, paginação e pilares; ler artigo, compartilhar e continuar por relacionados/séries.
+- Conhecer o Bruno e chegar a cada oferta (curso, consultoria, IA do Zero, Central) pela página inicial `/`, aberta por uma hero de vídeo no scroll.
+- Descobrir posts pela lista em `/blog` (antes em `/`; `/pagina/n` redireciona para `/blog/pagina/n`), paginação e pilares; ler artigo, compartilhar e continuar por relacionados/séries.
 - Consultar termos no glossário e suas ligações nos artigos.
 - Abrir material da Central por link do vídeo, copiar prompts e usar checklists locais.
 - Inscrever-se na newsletter quando um provedor estiver configurado; no modo `none`, exibir confirmação de demonstração sem guardar/enviar e-mail.
