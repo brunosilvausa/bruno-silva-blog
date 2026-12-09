@@ -26,7 +26,7 @@ Next 15 usa FlatCompat; o template Next 16 com arrays flat e perfil TypeScript n
 
 Medição inicial: cinco violações de navegação interna por `<a>`, dez de img nativo, uma de alt-text no wrapper Img e duas de max-lines. A configuração nova tinha um aviso de export anônimo, corrigido na própria configuração. As 18 violações de aplicação permanecem visíveis como warn; não havia lint anterior com severidades a preservar. Não remover avisos com exclusões genéricas.
 
-Max-lines usa 350 linhas físicas conforme a semântica do módulo copiado: `lib/sanity.js` (392) e `public/ds.js` (745). O segundo pertence ao design system protegido. Reduzir `lib/sanity.js` por responsabilidade quando houver mudança concreta na camada; atualizar o DS somente na fonte responsável. Migrar links/img requer validação de navegação, imagem remota, layout e cache; não executar reforma visual para limpar lint.
+Max-lines usa 350 linhas físicas conforme a semântica do módulo copiado: `public/ds.js` (745) passa do limite e pertence ao design system protegido; atualizar o DS somente na fonte responsável. `lib/sanity.js` ficou abaixo do limite ao separar configuração e normalização em `lib/sanity-normalize.js`; manter a divisão por responsabilidade ao crescer. Migrar links/img requer validação de navegação, imagem remota, layout e cache; não executar reforma visual para limpar lint.
 
 As regras de console/Drizzle são verificadas pelo self-check, mas não ativadas: não há logger próprio nem cliente de banco. Não criar wrappers ou bancos para satisfazê-las. Origem/licença e atualização em `eslint-rules/README.md`.
 
