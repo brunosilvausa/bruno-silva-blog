@@ -32,7 +32,7 @@ As regras de console/Drizzle são verificadas pelo self-check, mas não ativadas
 
 ## Fluxos locais
 
-Verificar home/post, Central/material, cópia literal do prompt e seu erro, glossário/série, formulário vazio e sucesso demonstrativo, foco por teclado e tela estreita. Usar navegador com perfil descartável e variáveis de amostra. Capturar erros de runtime/rede; uma resposta HTTP 200 não prova funcionamento do botão ou formulário. Resultado específico e limites ficam em [setup](setup.md).
+Verificar a página inicial `/` (vídeo acompanha o scroll nos dois sentidos, sem rolagem lateral em 360 px, movimento reduzido mostra só a imagem), a lista `/blog`, post, Central/material, cópia literal do prompt e seu erro, glossário/série, formulário vazio e sucesso demonstrativo, foco por teclado e tela estreita. Usar navegador com perfil descartável e variáveis de amostra. Capturar erros de runtime/rede; uma resposta HTTP 200 não prova funcionamento do botão ou formulário. Resultado específico e limites ficam em [setup](setup.md).
 
 Revisões visuais e de documentação podem usar as skills locais web-design-guidelines e writing-guidelines. Aplicar ao contexto do blog em português; não transformar exigências do handbook editorial da Vercel em novos campos do produto.
 

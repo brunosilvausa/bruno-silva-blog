@@ -18,6 +18,8 @@ Verificado no código em 2026-11-17. Site e Studio têm manifestos e lockfiles p
 
 O servidor lê o dataset público do Sanity via API HTTP; não há SDK no site nem banco PostgreSQL. O Studio usa seu próprio conjunto de dependências. `lib/sanity.js` limita consultas a conteúdo publicado com slug e data válida; páginas usam cache com tag `sanity` e revalidação de 60 segundos.
 
+`/` é a página inicial da marca (`app/page.jsx`: `ScrollVideoHero` + seções de `components/Landing.jsx`, textos em `site.landing`, destaques de `getHomePicks()` com o campo `homePick` do Studio). A lista de posts fica em `/blog` e `/blog/pagina/[n]`; `next.config.mjs` redireciona `/pagina/:n` com 308. O vídeo da hero está em `public/video/` (todo quadro-chave, para o scroll ir e voltar sem travar).
+
 Quando um slug muda, o Studio preserva o endereço anterior em `oldSlugs`. Se o slug solicitado não identifica um post ou material atual, a rota de `/posts/[slug]` ou `/central/[slug]` consulta `lib/sanity.js`. Se a consulta encontra o slug antigo em conteúdo publicado, a rota redireciona permanentemente para o endereço atual.
 
 `POST /api/revalidate` exige segredo e assinatura HMAC recente; sem segredo responde 404. O cache é invalidado pela tag compartilhada. Não testar a invalidação de produção durante setup.
