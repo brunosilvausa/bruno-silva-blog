@@ -9,7 +9,7 @@ const URL_IA_DO_ZERO = safeHref(process.env.NEXT_PUBLIC_URL_IA_DO_ZERO, 'https:/
 const URL_INSTAGRAM = safeHref(process.env.NEXT_PUBLIC_URL_INSTAGRAM, null);
 const URL_BIO = safeHref(process.env.NEXT_PUBLIC_URL_BIO, 'https://bruno-silva-bio.vercel.app');
 
-export { URL_CONSULTORIA, URL_IA_DO_ZERO, URL_INSTAGRAM };
+export { URL_CURSO, URL_CONSULTORIA, URL_IA_DO_ZERO, URL_INSTAGRAM };
 
 export const site = {
   meta: {
@@ -38,6 +38,74 @@ export const site = {
     actions: [{ label: 'Ver os posts', href: '#posts', primary: true }, { label: 'Receber por e-mail', href: '/newsletter' }],
     perPage: 9,
     empty: 'Nenhum post publicado ainda.',
+  },
+
+  // Página inicial (/): hero de vídeo no scroll e as seções que levam a tudo o que o Bruno oferece.
+  landing: {
+    meta: {
+      title: 'Bruno Silva USA | Tecnologia e empreendedorismo direto dos EUA',
+      description: 'Cursos, consultoria, materiais gratuitos e o blog do Bruno Silva: tecnologia, IA e negócios para brasileiros, direto dos Estados Unidos.',
+    },
+    // Botão principal da página: o mesmo no menu, na hero e na faixa final.
+    cta: { label: 'Conheça meu trabalho', href: '/#ofertas' },
+    secondary: { label: 'Ver o blog', href: '/blog' },
+    scenes: [
+      {
+        kicker: ['Guru da tecnologia', 'Empreendedor', 'Brasileiro nos Estados Unidos'],
+        title: { before: 'Bruno Silva', em: '', after: '' },
+        tag: 'USA',
+        text: 'Tecnologia e empreendedorismo direto dos Estados Unidos, em português, para você dar o seu próximo passo.',
+        actions: true,
+      },
+      {
+        title: { before: 'Use a IA no seu negócio ', em: 'sem complicação', after: '' },
+        text: 'Eu testo as ferramentas, abro as empresas e erro antes. Você recebe o que funcionou, explicado em português e sem juridiquês.',
+      },
+      {
+        title: { before: 'Quatro pilares, ', em: 'um impacto global', after: '' },
+        pillars: true,
+        actions: true,
+      },
+    ],
+    offers: {
+      kicker: 'Como eu posso te ajudar',
+      title: { before: '4 formas de ', em: 'começar', after: '' },
+      text: 'Escolha o caminho que combina com o seu momento.',
+      items: [
+        { key: 'curso', title: 'Curso', text: 'Para quem quer aprender no seu ritmo, com passo a passo do começo ao fim.', href: URL_CURSO, cta: 'Ver o curso' },
+        { key: 'consultoria', title: 'Consultoria', text: 'Para quem precisa de um plano sob medida para o próprio negócio.', href: URL_CONSULTORIA, cta: 'Falar comigo' },
+        { key: 'ia-do-zero', title: 'IA do Zero', text: 'Para quem nunca usou IA e quer começar do jeito certo.', href: URL_IA_DO_ZERO, cta: 'Começar do zero' },
+        { key: 'central', title: 'Central de Conteúdo', text: 'Para quem viu um vídeo e quer o prompt ou o passo a passo agora, de graça.', href: '/central', cta: 'Abrir a Central' },
+      ],
+    },
+    free: {
+      kicker: 'De graça',
+      title: { before: 'Comece ', em: 'agora', after: '' },
+      text: 'Prompts, checklists e guias prontos para usar hoje.',
+      more: { label: 'Ver a Central', href: '/central' },
+    },
+    start: {
+      kicker: 'Blog',
+      title: { before: 'Comece ', em: 'por aqui', after: '' },
+      text: 'Os posts que eu indicaria para quem está chegando.',
+      more: { label: 'Ver o blog', href: '/blog' },
+    },
+    story: {
+      kicker: 'Quem sou eu',
+      title: { before: 'Do Brasil para ', em: 'os EUA', after: '' },
+      paragraphs: [
+        'Eu sou o Bruno, brasileiro empreendendo nos Estados Unidos.',
+        'Aqui eu mostro, na prática, como uso tecnologia e IA para trabalhar melhor e fazer um negócio crescer.',
+        'Tudo em português, sem juridiquês e sem promessa fácil.',
+      ],
+      image: '/img/avatar.webp',
+      imageAlt: 'Bruno Silva',
+      more: { label: 'Mais sobre mim', href: '/sobre' },
+    },
+    band: {
+      title: { before: 'Pronto para o ', em: 'próximo passo', after: '?' },
+      text: 'Veja tudo o que eu ofereço e escolha por onde começar.',
+    },
   },
 
   pillarPage: {
@@ -96,4 +164,11 @@ export function navLinks(counts) {
 export function footerExtra(counts) {
   const e = site.footer.extra;
   return [counts?.materials > 0 && e.central, counts?.series > 0 && e.series, counts?.terms > 0 && e.glossary].filter(Boolean);
+}
+
+/** The home-page offers, in order: those without a link are left out; the Central only when it has materials. */
+export function landingOffers(counts) {
+  return site.landing.offers.items
+    .filter((o) => o.href && (o.key !== 'central' || counts?.materials > 0))
+    .map((o) => ({ ...o, external: /^https?:/.test(o.href) }));
 }
